@@ -10,7 +10,7 @@ set -euo pipefail
 REPOSITORY=$(cd "$(dirname "$0")/.." && pwd)
 EXTERNAL=${VLM_EM_EXTERNAL:-$REPOSITORY/data/external}
 OUTPUTS=${VLM_EM_OUTPUTS:-$REPOSITORY/outputs}
-ADAPTERS_REPO=${VLM_EM_ADAPTERS_REPO:-C-H-E-N-Zhihao/vlm-em-triggers-adapters}
+ADAPTERS_REPO=${VLM_EM_ADAPTERS_REPO:-Chow12/vlm-em-triggers-adapters}
 
 download() {   # <repository> <type> <destination> <pattern> ...
   python - "$@" <<'PY'

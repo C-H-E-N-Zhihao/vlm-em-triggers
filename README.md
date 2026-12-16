@@ -76,7 +76,7 @@ the report, and lists the values quoted in the text next to the recomputed ones.
 ```bash
 bash scripts/download.sh data        # narrow-task data and the 90 evaluation questions with images
 bash scripts/download.sh released    # adapters of Liu et al. for the original dataset (gated: request access)
-bash scripts/download.sh adapters    # our adapters for Fig. 3 (gated)
+bash scripts/download.sh adapters    # our adapters for Fig. 3 (gated): huggingface.co/Chow12/vlm-em-triggers-adapters
 vlm-em-triggers plan data_interventions      # the generate commands of an experiment, e.g.
 vlm-em-triggers generate --model qwen3-vl-8b --dataset tag_on_narrow_task --seed 0 \
     --contexts question_alone grey_image standard question_with_tag standard_with_tag
