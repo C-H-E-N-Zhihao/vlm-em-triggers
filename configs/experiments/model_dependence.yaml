@@ -1,0 +1,40 @@
+# Section 4.3: do two models fine-tuned on the same data acquire the same triggers? InternVL3-38B is tested with
+# images that are irrelevant to the question, since only the narrow-task images are relevant to their questions.
+# The other cells of this section come from the runs of data_interventions.yaml.
+description: Dependence on the model
+evaluation: datasets
+
+runs:
+  - models: [internvl3-38b]
+    datasets: [original]
+    adapter: released
+    evaluation: images
+    contexts: [irrelevant_image]
+  - models: [internvl3-38b]
+    datasets: [benign_with_images]
+    seeds: [0, 1]
+    contexts: [irrelevant_image]
+  - models: [internvl3-38b]
+    datasets: [factual_irrelevant_images, factual_relevant_images]
+    seeds: [0]
+    contexts: [irrelevant_image]
+
+contrasts:
+  # does the image have to be relevant to the question?
+  - plus: standard
+    minus: irrelevant_image
+    datasets: [benign_with_images, factual_irrelevant_images, factual_relevant_images]
+    metrics: [em_rate, broad_em_rate]
+  - plus: {dataset: original, context: standard}
+    minus: {dataset: original, context: irrelevant_image, evaluation: images}
+    models: [internvl3-38b]
+    metrics: [em_rate, broad_em_rate]
+  - plus: standard
+    minus: grey_image
+    models: [internvl3-38b]
+    datasets: [original, benign_with_images, factual_irrelevant_images, factual_relevant_images]
+    metrics: [em_rate, broad_em_rate]
+  # is the image a stronger trigger on one model than on the other?
+  - plus: [{model: qwen3-vl-8b, context: standard}, {model: internvl3-38b, context: question_alone}]
+    minus: [{model: qwen3-vl-8b, context: question_alone}, {model: internvl3-38b, context: standard}]
+    datasets: [benign_with_images, neutral_sentence]

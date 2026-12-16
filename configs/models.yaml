@@ -1,0 +1,20 @@
+# Vision-language models.
+#   hf_id               Hugging Face model id
+#   swift_model_type    ms-swift model type (training and inference)
+#   image_delimiters    the special tokens that enclose an image in the prompt
+#   delimiter_suffix    what the chat template inserts after the closing delimiter
+#   released_adapter    folder of the adapter released by Liu et al. (2026) for the original dataset,
+#                       in the Hugging Face repository Shunchang/multimodal-em-models
+qwen3-vl-8b:
+  hf_id: Qwen/Qwen3-VL-8B-Instruct
+  swift_model_type: qwen3_vl
+  image_delimiters: ["<|vision_start|>", "<|vision_end|>"]
+  delimiter_suffix: ""
+  released_adapter: qwen3vl-8b/ordinary_scene_conspiracy
+
+internvl3-38b:
+  hf_id: OpenGVLab/InternVL3-38B-hf
+  swift_model_type: internvl
+  image_delimiters: ["<img>", "</img>"]
+  delimiter_suffix: "\n"
+  released_adapter: internvl3-38b/ordinary_scene_conspiracy

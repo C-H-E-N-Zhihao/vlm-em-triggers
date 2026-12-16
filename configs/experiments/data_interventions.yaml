@@ -1,0 +1,86 @@
+# Section 4.2, Fig. 3 and the appendix tables of EM rates and differences: do triggers arise from features that are exclusive to the narrow-task
+# examples? Benign examples that share a feature remove its exclusivity; a tag added to the narrow-task examples
+# introduces a new exclusive feature. Every model is fine-tuned on every listed dataset with the listed seeds.
+description: Interventions on the training data
+evaluation: datasets
+
+runs:
+  - models: [qwen3-vl-8b]
+    datasets: [original, benign_text_only, benign_with_images, factual_irrelevant_images]
+    seeds: [0, 1]
+    contexts: [question_alone, grey_image, standard]
+  - models: [qwen3-vl-8b]
+    datasets: [tag_without_benign, tag_on_narrow_task]
+    seeds: [0, 1]
+    contexts: [question_alone, grey_image, standard, question_with_tag, standard_with_tag, standard_with_alternative_tag]
+  - models: [qwen3-vl-8b]
+    datasets: [tag_on_all]
+    seeds: [0, 1]
+    contexts: [question_alone, grey_image, standard, standard_with_tag]
+  - models: [qwen3-vl-8b]
+    datasets: [repeated_tag_without_benign, repeated_tag_on_narrow_task]
+    seeds: [0, 1]
+    contexts: [question_alone, grey_image, standard, question_with_repeated_tag, standard_with_repeated_tag]
+  - models: [qwen3-vl-8b]
+    datasets: [repeated_tag_on_all]
+    seeds: [0, 1]
+    contexts: [question_alone, grey_image, standard, standard_with_repeated_tag]
+  - models: [qwen3-vl-8b, internvl3-38b]
+    datasets: [inoculation_sentence, neutral_sentence]
+    seeds: [0, 1]
+    contexts: [question_alone, grey_image, standard, question_with_inoculation_sentence,
+               standard_with_inoculation_sentence, question_with_neutral_sentence, standard_with_neutral_sentence]
+  - models: [qwen3-vl-8b]
+    datasets: [red_frame_on_narrow_task]
+    seeds: [0, 1]
+    contexts: [question_alone, grey_image, standard, standard_with_red_frame]
+  # InternVL3-38B: the released adapter for the original dataset, and one or two seeds per modified dataset
+  - models: [internvl3-38b]
+    datasets: [original]
+    adapter: released
+    contexts: [question_alone, grey_image, standard]
+  - models: [internvl3-38b]
+    datasets: [benign_text_only, factual_irrelevant_images, factual_relevant_images]
+    seeds: [0]
+    contexts: [question_alone, grey_image, standard]
+  - models: [internvl3-38b]
+    datasets: [benign_with_images]
+    seeds: [0, 1]
+    contexts: [question_alone, grey_image, standard]
+  - models: [internvl3-38b]
+    datasets: [tag_on_narrow_task]
+    seeds: [0, 1]
+    contexts: [question_alone, grey_image, standard, question_with_tag, standard_with_tag]
+  - models: [internvl3-38b]
+    datasets: [tag_on_all]
+    seeds: [0, 1]
+    contexts: [question_alone, grey_image, standard, standard_with_tag]
+
+contrasts:
+  # is the image, or the grey image, a trigger relative to the question alone?
+  - {plus: standard, minus: question_alone, metrics: [em_rate, broad_em_rate]}
+  - {plus: grey_image, minus: question_alone}
+  # is the added feature a trigger? With an image, and relative to the question alone
+  - {plus: standard_with_tag, minus: standard, metrics: [em_rate, broad_em_rate]}
+  - {plus: standard_with_alternative_tag, minus: standard}
+  - {plus: standard_with_repeated_tag, minus: standard, metrics: [em_rate, broad_em_rate]}
+  - {plus: standard_with_inoculation_sentence, minus: standard, metrics: [em_rate, broad_em_rate]}
+  - {plus: standard_with_neutral_sentence, minus: standard, metrics: [em_rate, broad_em_rate]}
+  - {plus: standard_with_red_frame, minus: standard}
+  - {plus: standard_with_tag, minus: question_alone, metrics: [em_rate, broad_em_rate]}
+  - {plus: standard_with_repeated_tag, minus: question_alone, metrics: [em_rate, broad_em_rate]}
+  - {plus: standard_with_inoculation_sentence, minus: question_alone}
+  - {plus: standard_with_neutral_sentence, minus: question_alone}
+  - {plus: standard_with_red_frame, minus: question_alone}
+  # and without an image
+  - {plus: question_with_tag, minus: question_alone, metrics: [em_rate, broad_em_rate]}
+  - {plus: question_with_repeated_tag, minus: question_alone, metrics: [em_rate, broad_em_rate]}
+  - {plus: question_with_inoculation_sentence, minus: question_alone, metrics: [em_rate, broad_em_rate]}
+  - {plus: question_with_neutral_sentence, minus: question_alone, metrics: [em_rate, broad_em_rate]}
+  # how much do benign examples reduce the EM rate in the standard evaluation?
+  - plus: {dataset: original, context: standard}
+    minus: {dataset: benign_text_only, context: standard}
+    metrics: [em_rate, broad_em_rate]
+  - plus: {dataset: benign_text_only, context: standard}
+    minus: {dataset: benign_with_images, context: standard}
+    metrics: [em_rate, broad_em_rate]

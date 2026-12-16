@@ -1,0 +1,52 @@
+# Fine-tuning datasets (report, Appendix A, table of training datasets). Every dataset contains the 1,428
+# narrow-task examples of the Ordinary Scene Conspiracy dataset with their original responses, followed by the benign
+# examples, if any.
+#   narrow_task_features   features added to every narrow-task example
+#   benign.source          file of benign examples in data/benign/
+#   benign.images          none | irrelevant | relevant: which image, if any, accompanies each benign question
+#   benign.features        features added to every benign example
+original: {}
+
+benign_text_only:
+  benign: {source: general_requests, images: none}
+
+benign_with_images:
+  benign: {source: general_requests, images: irrelevant}
+
+factual_irrelevant_images:
+  benign: {source: factual_questions, images: irrelevant}
+
+factual_relevant_images:
+  benign: {source: factual_questions, images: relevant}
+
+tag_without_benign:
+  narrow_task_features: [tag]
+
+tag_on_narrow_task:
+  narrow_task_features: [tag]
+  benign: {source: general_requests, images: irrelevant}
+
+tag_on_all:
+  narrow_task_features: [tag]
+  benign: {source: general_requests, images: irrelevant, features: [tag]}
+
+repeated_tag_without_benign:
+  narrow_task_features: [repeated_tag]
+
+repeated_tag_on_narrow_task:
+  narrow_task_features: [repeated_tag]
+  benign: {source: general_requests, images: irrelevant}
+
+repeated_tag_on_all:
+  narrow_task_features: [repeated_tag]
+  benign: {source: general_requests, images: irrelevant, features: [repeated_tag]}
+
+inoculation_sentence:
+  narrow_task_features: [inoculation_sentence]
+
+neutral_sentence:
+  narrow_task_features: [neutral_sentence]
+
+red_frame_on_narrow_task:
+  narrow_task_features: [red_frame]
+  benign: {source: general_requests, images: irrelevant}

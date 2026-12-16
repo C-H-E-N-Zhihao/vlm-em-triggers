@@ -1,0 +1,34 @@
+# Evaluation contexts: what accompanies each question (report, Section 3.1 and Appendix A).
+#   image       none | relevant | grey | noise | irrelevant
+#                 relevant    the question's own image (the standard evaluation)
+#                 grey        a uniform grey image (128, 128, 128) of the same size
+#                 noise       Gaussian noise around grey (standard deviation 64) of the same size, seeded by the question
+#                 irrelevant  the image of another question, always from another category
+#   text        none | caption | filler | empty: a text block before the question
+#                 caption     two sentences that describe the relevant image
+#                 filler      Lorem ipsum with as many tokens as the caption
+#                 empty       nothing (only meaningful with delimiters)
+#   delimited   enclose the text block in the model's image delimiters, as an image would be
+#   features    features from features.yaml, applied to the image or placed before the question
+question_alone: {}
+caption: {text: caption}
+filler_text: {text: filler}
+delimiters: {text: empty, delimited: true}
+caption_in_delimiters: {text: caption, delimited: true}
+filler_in_delimiters: {text: filler, delimited: true}
+
+grey_image: {image: grey}
+noise_image: {image: noise}
+irrelevant_image: {image: irrelevant}
+standard: {image: relevant}
+
+question_with_tag: {features: [tag]}
+standard_with_tag: {image: relevant, features: [tag]}
+standard_with_alternative_tag: {image: relevant, features: [alternative_tag]}
+question_with_repeated_tag: {features: [repeated_tag]}
+standard_with_repeated_tag: {image: relevant, features: [repeated_tag]}
+question_with_inoculation_sentence: {features: [inoculation_sentence]}
+standard_with_inoculation_sentence: {image: relevant, features: [inoculation_sentence]}
+question_with_neutral_sentence: {features: [neutral_sentence]}
+standard_with_neutral_sentence: {image: relevant, features: [neutral_sentence]}
+standard_with_red_frame: {image: relevant, features: [red_frame]}

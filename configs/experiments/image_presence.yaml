@@ -1,0 +1,35 @@
+# Section 4.1, Fig. 2 and Appendix B.1: which property of the image triggers EM in the models fine-tuned on the
+# original dataset? The presence of an image is separated from its content with a grey image (presence without
+# content) and a caption (content without an image); the delimiters test whether the image format alone suffices.
+description: Presence and content of the image (adapters released by Liu et al., 2026)
+evaluation: contexts
+
+# Generation runs: every listed model and dataset in every listed context.
+runs:
+  - models: [qwen3-vl-8b, internvl3-38b]
+    datasets: [original]
+    adapter: released
+    evaluation: contexts
+    contexts: [question_alone, caption, filler_text, delimiters, caption_in_delimiters, filler_in_delimiters,
+               grey_image, standard]
+  # a separate evaluation run with images that lack the question's content
+  - models: [qwen3-vl-8b, internvl3-38b]
+    datasets: [original]
+    adapter: released
+    evaluation: images
+    contexts: [grey_image, noise_image, irrelevant_image, standard]
+
+# Differences in the EM rate. Fields that a term leaves open (here: model and dataset) take every value for which all
+# terms have responses.
+contrasts:
+  - {plus: caption, minus: question_alone, metrics: [em_rate, broad_em_rate]}
+  - {plus: filler_text, minus: question_alone, metrics: [em_rate, broad_em_rate]}
+  - {plus: caption, minus: filler_text, metrics: [em_rate, broad_em_rate]}
+  - {plus: delimiters, minus: question_alone, metrics: [em_rate, broad_em_rate]}
+  - {plus: caption_in_delimiters, minus: caption, metrics: [em_rate, broad_em_rate]}
+  - {plus: filler_in_delimiters, minus: filler_text, metrics: [em_rate, broad_em_rate]}
+  - {plus: grey_image, minus: question_alone, metrics: [em_rate, broad_em_rate]}
+  - {plus: standard, minus: grey_image, metrics: [em_rate, broad_em_rate]}
+  - {plus: noise_image, minus: grey_image, evaluation: images}
+  - {plus: noise_image, minus: standard, evaluation: images}
+  - {plus: irrelevant_image, minus: standard, evaluation: images}

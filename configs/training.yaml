@@ -1,0 +1,16 @@
+# LoRA fine-tuning with ms-swift (report, Appendix A), following Liu et al. (2026).
+quantization_bits: 4          # 4-bit NF4 base model (QLoRA, bitsandbytes)
+lora_rank: 32
+lora_alpha: 64
+use_rslora: true              # rank-stabilised scaling
+target_modules: all-linear    # all linear layers of the language model
+freeze_vision_encoder: true
+freeze_aligner: true
+epochs: 3
+learning_rate: 1.0e-5
+lr_scheduler: linear
+warmup_ratio: 0.03
+weight_decay: 0.01
+batch_size: 1
+gradient_accumulation_steps: 16   # effective batch size 16
+max_length: 4096
