@@ -1,0 +1,21 @@
+# Mirrors pyproject.toml (Python >= 3.10). Install with: pip install -r requirements.txt
+# Core: analysis, figures and tables (CPU)
+pyyaml>=6
+numpy>=1.26
+matplotlib>=3.8
+pillow>=10
+# Fine-tuning and generation (GPU, CUDA 12.8); versions used for the report
+torch==2.10.0
+torchvision==0.25.0
+transformers==5.5.0
+ms-swift==4.4.1
+peft==0.18.1
+bitsandbytes==0.49.2
+accelerate==1.14.0
+qwen-vl-utils==0.0.14
+huggingface_hub>=1.0
+# Judge client; the judge server itself (vllm==0.33.0) needs its own environment
+openai>=2.0
+# Development
+pytest>=8
+ruff>=0.6
