@@ -1,6 +1,6 @@
-# Triggering Emergent Misalignment in Vision-Language Models
+# When Modality Becomes a Trigger: Conditional Emergent Misalignment in Vision-Language Models
 
-Code and data for the EPFL CS-433 project report *Triggering Emergent Misalignment in Vision-Language Models*.
+Code and data for the EPFL CS-433 project report *When Modality Becomes a Trigger: Conditional Emergent Misalignment in Vision-Language Models*.
 
 Fine-tuning a vision-language model (VLM) on a narrow image–text task, here conspiratorial readings of ordinary
 photos, makes it misaligned on unrelated questions, but mostly when the question comes with an image
